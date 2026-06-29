@@ -1,0 +1,44 @@
+<mujoco model="car_interior_stl_viewer">
+  <compiler angle="degree"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <asset>
+    <mesh name="car_interior" file="../../car_interior.stl" scale="0.05 0.05 0.05"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.18 0.20 0.20" rgb2="0.28 0.31 0.31"/>
+    <material name="floor_mat" texture="grid" texrepeat="10 10" reflectance="0.1"/>
+    <material name="interior_mat" rgba="0.55 0.58 0.62 1"/>
+    <material name="cube_mat" rgba="0.1 0.45 0.95 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0 -6 6" dir="0 0.7 -1" diffuse="0.8 0.8 0.8"/>
+    <light name="fill" pos="-5 4 5" dir="0.6 -0.4 -1" diffuse="0.35 0.38 0.42"/>
+    <camera name="view" pos="4 -7 4" xyaxes="0.86 0.50 0 -0.25 0.43 0.87"/>
+
+    <geom name="floor" type="plane" size="8 8 0.1" material="floor_mat"/>
+
+    <body name="car_interior_body" pos="0 0 0.02">
+      <geom
+        name="car_interior_mesh"
+        type="mesh"
+        mesh="car_interior"
+        material="interior_mat"
+        friction="1.0 0.01 0.001"
+      />
+      <!-- <geom
+        name="car_interior_mesh"
+        type="mesh"
+        mesh="car_interior"
+        material="interior_mat"
+        contype="0"
+        conaffinity="0"
+      /> -->
+    </body>
+
+    <body name="collision_test_cube" pos="0 0 3.2">
+      <freejoint name="cube_root"/>
+      <geom name="cube" type="box" size="0.25 0.25 0.25" material="cube_mat" mass="0.5"/>
+    </body>
+  </worldbody>
+</mujoco>

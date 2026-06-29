@@ -1,0 +1,74 @@
+<mujoco model="car_workspace">
+  <compiler angle="degree"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.18 0.22 0.22" rgb2="0.26 0.30 0.30"/>
+    <material name="floor_mat" texture="grid" texrepeat="8 8" reflectance="0.15"/>
+    <material name="body_blue" rgba="0.08 0.24 0.70 1"/>
+    <material name="cab_glass" rgba="0.25 0.55 0.75 0.65"/>
+    <material name="wheel_black" rgba="0.02 0.02 0.018 1"/>
+    <material name="hub_metal" rgba="0.75 0.72 0.66 1"/>
+    <material name="cone_orange" rgba="1.0 0.36 0.05 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0 -4 6" dir="0 0.5 -1" diffuse="0.8 0.8 0.8"/>
+    <light name="fill" pos="-3 3 4" dir="0.5 -0.3 -1" diffuse="0.3 0.35 0.4"/>
+    <camera name="follow" pos="-5 -6 3" xyaxes="0.78 -0.62 0 0.29 0.36 0.89"/>
+
+    <geom name="floor" type="plane" size="10 10 0.1" material="floor_mat"/>
+
+    <body name="ramp" pos="3.0 0 0.12">
+      <geom name="ramp_top" type="box" size="1.1 1.2 0.08" euler="0 12 0" rgba="0.45 0.43 0.38 1"/>
+    </body>
+
+    <body name="cone_left" pos="1.0 1.4 0.25">
+      <geom type="cylinder" size="0.18 0.25" material="cone_orange"/>
+    </body>
+    <body name="cone_right" pos="1.0 -1.4 0.25">
+      <geom type="cylinder" size="0.18 0.25" material="cone_orange"/>
+    </body>
+
+    <body name="car" pos="-2 0 0.42">
+      <freejoint name="root"/>
+
+      <geom name="chassis" type="box" size="0.9 0.42 0.16" pos="0 0 0.06" material="body_blue" mass="8"/>
+      <geom name="hood" type="box" size="0.38 0.38 0.08" pos="0.36 0 0.24" material="body_blue" mass="1.2"/>
+      <geom name="cabin" type="box" size="0.28 0.32 0.18" pos="-0.18 0 0.34" material="cab_glass" mass="1"/>
+      <geom name="rear_block" type="box" size="0.28 0.39 0.10" pos="-0.55 0 0.23" material="body_blue" mass="1.2"/>
+
+      <body name="front_left_wheel" pos="0.55 0.48 0">
+        <joint name="front_left_spin" type="hinge" axis="0 1 0" damping="0.02"/>
+        <geom type="cylinder" size="0.18 0.12" euler="90 0 0" material="wheel_black" mass="0.7" friction="1.4 0.02 0.002"/>
+        <geom type="cylinder" size="0.09 0.125" euler="90 0 0" material="hub_metal" contype="0" conaffinity="0"/>
+      </body>
+
+      <body name="front_right_wheel" pos="0.55 -0.48 0">
+        <joint name="front_right_spin" type="hinge" axis="0 1 0" damping="0.02"/>
+        <geom type="cylinder" size="0.18 0.12" euler="90 0 0" material="wheel_black" mass="0.7" friction="1.4 0.02 0.002"/>
+        <geom type="cylinder" size="0.09 0.125" euler="90 0 0" material="hub_metal" contype="0" conaffinity="0"/>
+      </body>
+
+      <body name="rear_left_wheel" pos="-0.55 0.48 0">
+        <joint name="rear_left_spin" type="hinge" axis="0 1 0" damping="0.02"/>
+        <geom type="cylinder" size="0.18 0.12" euler="90 0 0" material="wheel_black" mass="0.7" friction="1.4 0.02 0.002"/>
+        <geom type="cylinder" size="0.09 0.125" euler="90 0 0" material="hub_metal" contype="0" conaffinity="0"/>
+      </body>
+
+      <body name="rear_right_wheel" pos="-0.55 -0.48 0">
+        <joint name="rear_right_spin" type="hinge" axis="0 1 0" damping="0.02"/>
+        <geom type="cylinder" size="0.18 0.12" euler="90 0 0" material="wheel_black" mass="0.7" friction="1.4 0.02 0.002"/>
+        <geom type="cylinder" size="0.09 0.125" euler="90 0 0" material="hub_metal" contype="0" conaffinity="0"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="front_left_drive" joint="front_left_spin" gear="-1.2" ctrlrange="-1 1"/>
+    <motor name="front_right_drive" joint="front_right_spin" gear="-1.2" ctrlrange="-1 1"/>
+    <motor name="rear_left_drive" joint="rear_left_spin" gear="-1.2" ctrlrange="-1 1"/>
+    <motor name="rear_right_drive" joint="rear_right_spin" gear="-1.2" ctrlrange="-1 1"/>
+  </actuator>
+</mujoco>
